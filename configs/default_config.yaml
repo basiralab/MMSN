@@ -1,0 +1,161 @@
+# MMSN Default Configuration File
+
+# Model Architecture
+model:
+  name: "SheafNew7"
+  mri_in_channels: 107  # Radiomics features from MRI blocks
+  histo_in_channels: 512  # ResNet features from histology patches
+  sheaf_channels: 64
+  out_channels: 4  # Number of classification classes
+  max_mri_regions: 3
+  max_histo_regions: 10
+  num_mp_layers: 1
+  
+  # Cross-modal fusion parameters
+  cross_modal:
+    d_latent: 20
+    d_overlap: 20
+    num_latent_nodes: 3
+    edge_dist_threshold: 5.0
+
+# Training Configuration
+training:
+  batch_size: 4
+  learning_rate: 0.001
+  weight_decay: 1e-4
+  num_epochs: 100
+  save_every: 10  # Save checkpoint every N epochs
+  early_stopping_patience: 15
+  gradient_clip_norm: 1.0
+  
+  # Loss weights
+  loss_weights:
+    classification: 1.0
+    sheaf_consistency: 0.01
+    intra_region_mri: 0.01
+    intra_region_histo: 0.01
+    cross_modal_consistency: 0.1
+    diversity: 0.1
+    reconstruction: 0.1
+    sheaf_laplacian: 0.1
+  
+  # Optimizer settings
+  optimizer:
+    name: "Adam"  # Adam, AdamW, SGD
+    momentum: 0.9  # For SGD
+    betas: [0.9, 0.999]  # For Adam/AdamW
+  
+  # Learning rate scheduler
+  scheduler:
+    name: "StepLR"  # StepLR, CosineAnnealingLR, ReduceLROnPlateau
+    step_size: 30
+    gamma: 0.5
+    patience: 10  # For ReduceLROnPlateau
+
+# Data Configuration
+data:
+  # MRI settings
+  mri:
+    max_blocks_per_graph: 100
+    block_size: 3
+    k_neighbors: 10
+    cache_dir: "./cache/mri"
+    use_cache: true
+    normalization: "z_score"  # z_score, min_max, percentile
+    
+  # Histology settings
+  histology:
+    patch_size: 512
+    num_patches: 1000
+    k_neighbors: 5
+    cache_dir: "./cache/histo"
+    use_cache: true
+    enhance_contrast: true
+    
+  # Data splitting
+  train_split: 0.8
+  val_split: 0.2
+  random_seed: 42
+  
+  # Data augmentation
+  augmentation:
+    enabled: true
+    mri_augmentation_prob: 0.3
+    rotation_prob: 0.5
+    noise_prob: 0.3
+    intensity_scaling_prob: 0.4
+
+# Evaluation Configuration
+evaluation:
+  metrics:
+    - "accuracy"
+    - "precision"
+    - "recall"
+    - "f1_score"
+    - "roc_auc"
+  
+  # Thresholds for multi-label classification
+  classification_thresholds: [0.5, 0.5, 0.5, 0.5]
+
+# Logging and Output
+logging:
+  log_level: "INFO"
+  log_dir: "./logs"
+  tensorboard_dir: "./runs"
+  save_dir: "./results"
+  
+  # What to log during training
+  log_every: 10  # Log every N batches
+  log_gradients: false
+  log_weights: false
+  
+  # Visualization
+  save_plots: true
+  plot_every: 50  # Save plots every N epochs
+
+# Hardware Configuration
+hardware:
+  device: "auto"  # auto, cpu, cuda, mps
+  num_workers: 0  # For data loading (0 for single process)
+  pin_memory: true
+  
+  # Mixed precision training
+  mixed_precision: false
+  
+  # Multi-GPU settings
+  multi_gpu: false
+  gpu_ids: [0]
+
+# Paths (these will be set by command line arguments)
+paths:
+  mri_data_path: null
+  mask_data_path: null
+  histo_metadata_path: null
+  output_dir: "./results"
+  checkpoint_path: null  # Path to resume from checkpoint
+  
+  # Pre-trained models
+  pretrained_resnet: true
+
+# Experimental Settings
+experimental:
+  # Missing modality handling
+  missing_modality_prob: 0.3  # Probability of dropping a modality during training
+  reconstruction_weight: 0.1
+  
+  # Advanced sheaf settings
+  sheaf_diffusion_steps: 1
+  sheaf_alpha: 0.05
+  
+  # Graph construction
+  adaptive_k_neighbors: true
+  min_k_neighbors: 3
+  max_k_neighbors: 15
+
+# Debug Settings
+debug:
+  enabled: false
+  verbose: false
+  save_intermediate: false
+  gradient_checking: false
+  nan_checking: true
