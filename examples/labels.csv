@@ -1,0 +1,6 @@
+donor_prefix,Classical,Neural,Mesenchymal,Proneural
+W20,0,0,1,0
+W48,0,1,0,0
+W53,1,0,0,0
+W54,0,0,0,1
+W55,1,0,0,0
