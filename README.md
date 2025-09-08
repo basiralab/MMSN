@@ -4,7 +4,7 @@ We developed a novel framework called MMSN which introduces the structure-aware 
 
 ![Model Architecture](model_architecture.png)
 
-# Introduction
+## Introduction
 This work has been accepted in AMAI workshop for MICCAI 2025, Daejon, South Korea.
 
 > **Multimodal Sheaf-based Network for Glioblastoma subtype prediction**
@@ -34,4 +34,44 @@ biopsy tools for rapid diagnostics.
 The IvyGAP study dataset was used for this research. 30 patients who met the eligibility criteria, including the availability of MRI data, histopathology data, and clinical information were included in the study.
 
 To access the IvyGAP dataset, please refer to the following website: https://glioblastoma.alleninstitute.org/ 
+
+## Project Structure
+
+```bash
+├── examples/                 # Example scripts and sample data
+│   ├── basic_usage.py        # Example of how to use the package
+│   ├── labels.csv            # Sample labels for demo
+│   └── data/                 # Example dataset
+│       ├── mri_graphs/       # Sample MRI graph data
+│       └── histology_graphs/ # Sample histology graph data
+└── src/                      # Source code
+    └── mmsn/                 # Main package
+        ├── data/             # Dataset loading and preprocessing
+        │   └── dataset.py    # Dataset class and utilities
+        ├── models/           # Model definitions
+        │   └── mmsn.py       # MMSN model architecture
+        └── training/         # Training and evaluation code
+            ├── trainer.py    # Training loop
+            └── evaluation.py # Evaluation metrics and scripts
+```
+## Installation
+Ensure you have Python 3.x installed. To install the required dependencies, use
+```bash
+pip install -e .
+```
+## Run the pipeline
+```bash
+python examples/basic_usage.py
+```
+## Citation
+If you use this work, please cite:
+```bibtex
+@inproceedings{idrissova2025mmsn,
+  title={MMSN: Multimodal Sheaf-based Network for Glioblastoma subtype prediction},
+  author={Idrissova, Shekhnaz and Rekik, Islem},
+  booktitle={},
+  year={2025},
+  organization={Springer}
+}
+```
 
